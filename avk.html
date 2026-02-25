@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVK Bureau — Кейс · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060a12;--bg2:rgba(255,255,255,.025);--bg3:rgba(255,255,255,.04);
+  --text:#f0f4ff;--muted:rgba(240,244,255,.38);--muted2:rgba(240,244,255,.14);
+  --blue:#2563eb;--blue-dim:rgba(37,99,235,.1);--blue-line:rgba(37,99,235,.28);
+  --line:rgba(240,244,255,.07);--line2:rgba(240,244,255,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(6,10,18,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line2)}
+.back-btn{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.back-btn:hover{color:var(--text)}
+.back-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.topbar-center{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.topbar-next{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.topbar-next:hover{color:var(--blue)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 80px;position:relative;overflow:hidden}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(37,99,235,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.045) 1px,transparent 1px);background-size:6.25% 11%;pointer-events:none}
+.bg-glow{position:absolute;pointer-events:none;border-radius:50%}
+.hero-num{position:absolute;right:-2%;top:50%;transform:translateY(-55%);font-size:clamp(160px,26vw,340px);font-weight:800;font-style:italic;color:rgba(240,244,255,.02);line-height:1;pointer-events:none;user-select:none}
+.eye{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:24px;display:flex;align-items:center;gap:12px;opacity:0;animation:fu .8s .3s forwards}
+.eye::before{content:'';width:20px;height:1px;background:var(--blue)}
+.hero-title{font-size:clamp(52px,8.5vw,116px);font-weight:800;line-height:.88;letter-spacing:-.03em;font-style:italic;margin-bottom:48px;opacity:0;animation:fu .9s .45s forwards}
+.hero-title span{color:var(--blue)}
+.info-bar{display:flex;gap:0;border:1px solid var(--line2);opacity:0;animation:fu .8s .6s forwards}
+.info-cell{flex:1;padding:18px 24px;border-right:1px solid var(--line2)}
+.info-cell:last-child{border-right:none}
+.info-lbl{font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.info-val{font-size:13px;font-weight:600;color:var(--text);letter-spacing:.02em}
+
+/* SECTIONS */
+.section{padding:100px 60px;max-width:1400px;margin:0 auto}
+.sec-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:48px;display:flex;align-items:center;gap:16px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line2)}
+.h-sec{font-size:clamp(28px,3.5vw,48px);font-weight:700;font-style:italic;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+.h-sec span{color:var(--blue)}
+.body{font-size:15px;color:var(--muted);line-height:1.85;font-weight:300}
+.body strong{color:var(--text);font-weight:500}
+
+/* PROBLEMS */
+.probs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:48px}
+.prob{background:var(--bg);padding:36px 40px;position:relative;overflow:hidden}
+.prob::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--blue) 0%,transparent 70%)}
+.prob-n{font-size:40px;font-weight:800;font-style:italic;color:rgba(37,99,235,.1);line-height:1;margin-bottom:10px}
+.prob-t{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;letter-spacing:.02em}
+.prob-d{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* SOLUTIONS */
+.sols{display:flex;flex-direction:column;gap:1px;margin-top:48px}
+.sol{background:var(--bg2);border:1px solid var(--line);border-left:2px solid var(--blue);padding:28px 40px;display:flex;gap:36px;align-items:flex-start}
+.sol-n{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.06em;flex-shrink:0;padding-top:2px}
+.sol-t{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;letter-spacing:.02em}
+.sol-d{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* SLIDES */
+.slides-wrap{background:rgba(0,0,0,.4);padding:80px 60px}
+.slides-wrap .sec-label{max-width:1400px;margin:0 auto 48px}
+.slides-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;max-width:1400px;margin:0 auto}
+.sl{aspect-ratio:16/9;background:var(--bg);position:relative;overflow:hidden;cursor:pointer}
+.sl-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;background:rgba(6,10,18,0);transition:background .3s}
+.sl:hover .sl-overlay{background:rgba(6,10,18,.6)}
+.sl-cap{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,244,255,0);transition:color .3s}
+.sl:hover .sl-cap{color:rgba(240,244,255,.6)}
+/* Slide mockup styles */
+.sg{position:absolute;inset:0;background-image:linear-gradient(rgba(37,99,235,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.05) 1px,transparent 1px);background-size:6.25% 11%;pointer-events:none}
+.sglow{position:absolute;pointer-events:none;border-radius:50%}
+/* S1: title */
+.s1{background:#060a12}
+.s1 .sglow{width:60%;height:80%;left:-5%;bottom:-15%;background:radial-gradient(ellipse,rgba(37,99,235,.2) 0%,transparent 60%)}
+.s1-body{position:absolute;inset:0;padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between}
+.s1-eye{font-size:clamp(5px,.7vw,8px);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:8px}
+.s1-eye::before{content:'';width:14px;height:1px;background:var(--blue)}
+.s1-title{font-size:clamp(22px,4.5vw,60px);font-weight:800;font-style:italic;line-height:.88;letter-spacing:-.03em;color:var(--text)}
+.s1-title span{color:var(--blue)}
+.s1-stats{display:flex;gap:1.5%}
+.s1-stat{flex:1;background:var(--blue-dim);border:1px solid var(--blue-line);padding:3.5% 4%}
+.s1-sn{font-size:clamp(12px,2.2vw,28px);font-weight:800;color:var(--text);font-style:italic;line-height:1}
+.s1-sl{font-size:clamp(4px,.55vw,6.5px);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+/* S2: services */
+.s2{background:#060a12}
+.s2-inner{position:absolute;inset:0;padding:4% 5%;display:flex;flex-direction:column}
+.s2-head{border-bottom:1px solid var(--line);padding-bottom:2.5%;margin-bottom:2.5%}
+.s2-hl{font-size:clamp(5px,.65vw,7.5px);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:3px}
+.s2-hv{font-size:clamp(12px,2vw,24px);font-weight:700;font-style:italic;color:var(--text);line-height:1}
+.s2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5%;flex:1}
+.s2-card{background:var(--bg2);border:1px solid var(--line);padding:4% 4%;display:flex;flex-direction:column;gap:3%;position:relative;overflow:hidden}
+.s2-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--blue) 0%,transparent 70%)}
+.s2-cn{font-size:clamp(12px,2vw,26px);font-weight:800;font-style:italic;color:rgba(37,99,235,.12);line-height:1}
+.s2-ct{font-size:clamp(5px,.72vw,8.5px);font-weight:600;color:var(--text);letter-spacing:.02em}
+.s2-cd{font-size:clamp(4px,.58vw,7px);color:var(--muted);line-height:1.7}
+.s2-tag{font-size:clamp(4px,.5vw,5.5px);color:var(--blue);border:1px solid var(--blue-line);padding:.25em .6em;align-self:flex-start;letter-spacing:.08em;text-transform:uppercase;margin-top:auto}
+/* S3: Tier cards */
+.s3{background:#060a12}
+.s3-inner{position:absolute;inset:0;padding:4% 5%;display:flex;flex-direction:column}
+.s3-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5%;flex:1}
+.tc{background:var(--bg2);border:1px solid rgba(255,255,255,.07);padding:5% 4.5%;display:flex;flex-direction:column;position:relative}
+.tc.feat{border-color:rgba(37,99,235,.45);background:rgba(37,99,235,.08);box-shadow:0 0 20px rgba(37,99,235,.1)}
+.tc-dot{position:absolute;top:5%;right:5%;width:clamp(4px,.7vw,8px);height:clamp(4px,.7vw,8px);border-radius:50%;background:rgba(255,255,255,.07)}
+.tc.feat .tc-dot{background:var(--blue);box-shadow:0 0 6px var(--blue)}
+.tc-num{font-family:Georgia,serif;font-size:clamp(18px,4vw,52px);font-style:italic;color:rgba(255,255,255,.05);line-height:1;margin-bottom:3%}
+.tc.feat .tc-num{color:rgba(37,99,235,.28)}
+.tc-name{font-size:clamp(5px,.75vw,9px);font-weight:600;color:rgba(255,255,255,.5);margin-bottom:3%;line-height:1.3}
+.tc.feat .tc-name{color:var(--text)}
+.tc-div{height:1px;background:rgba(255,255,255,.06);margin-bottom:3%}
+.tc.feat .tc-div{background:rgba(37,99,235,.4)}
+.tc-desc{font-size:clamp(4px,.58vw,7px);color:rgba(255,255,255,.25);line-height:1.75;flex:1}
+.tc.feat .tc-desc{color:rgba(255,255,255,.5)}
+.tc-badge{margin-top:4%;font-size:clamp(3px,.45vw,5.5px);color:var(--blue);border:1px solid var(--blue-line);padding:.25em .6em;background:var(--blue-dim);align-self:flex-start;letter-spacing:.1em;text-transform:uppercase}
+/* S4: partners */
+.s4{background:#060a12}
+.s4-inner{position:absolute;inset:0;padding:5% 6%;display:flex;flex-direction:column;gap:5%}
+.s4-head{}
+.s4-hl{font-size:clamp(5px,.65vw,7.5px);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:2%}
+.s4-hv{font-size:clamp(9px,1.5vw,18px);font-weight:700;font-style:italic;color:var(--text)}
+.s4-tier-lbl{font-size:clamp(4px,.5vw,5.5px);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.18);margin-bottom:1.5%}
+.s4-row1{display:flex;flex-wrap:wrap;gap:.8% 1%}
+.s4-row2{display:flex;flex-wrap:wrap;gap:.5% .7%}
+.p1{font-size:clamp(5px,.85vw,10px);font-weight:700;color:rgba(255,255,255,.88);border:1px solid var(--blue-line);padding:.4em .9em;background:var(--blue-dim)}
+.p2{font-size:clamp(4px,.62vw,7.5px);font-weight:400;color:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.06);padding:.3em .7em}
+
+/* RESULTS */
+.results{background:rgba(0,0,0,.5);border-top:1px solid var(--line);padding:80px 60px}
+.results-inner{max-width:1400px;margin:0 auto}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);margin-top:40px}
+.rc{background:var(--bg);padding:40px 36px}
+.rn{font-size:clamp(36px,5vw,68px);font-weight:800;font-style:italic;color:var(--text);line-height:1;margin-bottom:6px}
+.rn span{color:var(--blue)}
+.rl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.res-sec-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(37,99,235,.6);display:flex;align-items:center;gap:14px}
+.res-sec-lbl::after{content:'';flex:1;height:1px;background:var(--line)}
+
+.next-case{padding:60px 60px;border-top:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;max-width:100%}
+.next-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.next-link{font-size:clamp(22px,3vw,42px);font-weight:800;font-style:italic;color:var(--text);display:flex;align-items:center;gap:18px;transition:gap .3s}
+.next-link:hover{gap:28px}
+.next-link span{color:var(--blue)}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="back-btn">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Назад
+  </a>
+  <span class="topbar-center">002 — AVK Bureau</span>
+  <a href="villain.html" class="topbar-next">Следующий кейс →</a>
+</div>
+
+<section class="hero">
+  <div class="bg-grid"></div>
+  <div class="bg-glow" style="width:55%;height:80%;left:-5%;bottom:-15%;background:radial-gradient(ellipse,rgba(37,99,235,.18) 0%,transparent 60%)"></div>
+  <div class="hero-num">002</div>
+  <div class="eye">002 / Кейс — Айдентика & Визуальная система · B2B · IT-инфраструктура</div>
+  <h1 class="hero-title"><span>AVK</span><br>Bureau</h1>
+  <div class="info-bar">
+    <div class="info-cell"><div class="info-lbl">Клиент</div><div class="info-val">AVK Bureau</div></div>
+    <div class="info-cell"><div class="info-lbl">Роль</div><div class="info-val">Brand & Product Designer</div></div>
+    <div class="info-cell"><div class="info-lbl">Масштаб</div><div class="info-val">200 млн ₽</div></div>
+    <div class="info-cell"><div class="info-lbl">Инструменты</div><div class="info-val">Figma · PowerPoint · Illustrator</div></div>
+  </div>
+</section>
+
+<div class="section" style="padding-bottom:0">
+  <div class="sec-label reveal">Ключевой инсайт</div>
+  <div style="max-width:720px" class="reveal">
+    <div class="h-sec">Визуальный язык для проекта<br><span>200 млн ₽</span></div>
+    <p class="body">IT-инфраструктурная компания с 15-летней историей выглядела на уровне презентаций конкурентов из 2012 года. Сток-картинки, разнобойные рамки, слоган вместо позиционирования. Задача — построить единую тёмно-техническую систему, которая передаёт экспертизу без слов.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label reveal">Что было не так</div>
+  <div class="probs reveal">
+    <div class="prob"><div class="prob-n">01</div><div class="prob-t">Слоган вместо позиционирования</div><div class="prob-d">"С нами работают лучшие!" — не позиционирование. Непонятно кто клиент, что компания делает, почему они.</div></div>
+    <div class="prob"><div class="prob-n">02</div><div class="prob-t">ИИ-стоки в фоне</div><div class="prob-d">Женщина-робот и размытые огни — образы, не связанные с реальными серверами, ЦОД и командой.</div></div>
+    <div class="prob"><div class="prob-n">03</div><div class="prob-t">Красное и синее на одном слайде</div><div class="prob-d">Нет единой цветовой системы. Каждый раздел выглядит как отдельная презентация.</div></div>
+    <div class="prob"><div class="prob-n">04</div><div class="prob-t">Tier I–IV — сильный контент, слабая подача</div><div class="prob-d">Размытый bokeh-фон делал карточки уровней нечитаемыми. Ключевое преимущество — невидимым.</div></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0">
+  <div class="sec-label reveal">Что сделано</div>
+  <div class="sols reveal">
+    <div class="sol"><div class="sol-n">01</div><div><div class="sol-t">Тёмно-техническая система</div><div class="sol-d">Единый тёмно-синий язык (#060a12 + синий акцент). Grid-паттерн вместо стоков. Типографика Inter — техническая, читаемая.</div></div></div>
+    <div class="sol"><div class="sol-n">02</div><div><div class="sol-t">Позиционирование вместо слогана</div><div class="sol-d">«IT-инфраструктура · ЦОД · HPC · Информационная безопасность» — конкретно, экспертно, без пустых обещаний.</div></div></div>
+    <div class="sol"><div class="sol-n">03</div><div><div class="sol-t">Tier I–IV — читаемо и убедительно</div><div class="sol-d">Карточки уровней на чистом фоне с иерархией, статус-индикаторами, Tier IV выделен синим свечением.</div></div></div>
+    <div class="sol"><div class="sol-n">04</div><div><div class="sol-t">Иерархия партнёров</div><div class="sol-d">28 партнёров разделены на ключевых (NVIDIA, Intel, Dell, HPE) и расширенный пул. Размер и вес подчёркивают значимость.</div></div></div>
+  </div>
+</div>
+
+<!-- SLIDES -->
+<div class="slides-wrap">
+  <div class="sec-label reveal">Результат — ключевые слайды</div>
+  <div class="slides-grid reveal">
+    <!-- S1 Title -->
+    <div class="sl s1">
+      <div class="sg"></div>
+      <div class="s1-body" style="position:absolute;inset:0;padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="s1-eye">IT-инфраструктура · ЦОД · HPC · ИБ</div>
+          <div style="margin-top:3%">
+            <div class="s1-title"><span>AVK</span><br>BUREAU</div>
+            <div style="font-size:clamp(4px,.55vw,6.5px);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.16);margin-top:1.5%">Engineering & IT Solutions</div>
+          </div>
+        </div>
+        <div class="s1-stats">
+          <div class="s1-stat"><div class="s1-sn">100<span style="color:var(--blue)">+</span></div><div class="s1-sl">Проектов</div></div>
+          <div class="s1-stat"><div class="s1-sn">15<span style="color:var(--blue)">+</span></div><div class="s1-sl">Лет</div></div>
+          <div class="s1-stat"><div class="s1-sn">20<span style="color:var(--blue)">+</span></div><div class="s1-sl">Специалистов</div></div>
+        </div>
+      </div>
+      <div class="sl-overlay"><span class="sl-cap">Титульный слайд</span></div>
+    </div>
+    <!-- S2 Services -->
+    <div class="sl s2">
+      <div class="sg"></div>
+      <div class="s2-inner">
+        <div class="s2-head"><div class="s2-hl">Что мы делаем</div><div class="s2-hv">Ключевые услуги</div></div>
+        <div class="s2-grid">
+          <div class="s2-card"><div class="s2-cn">01</div><div class="s2-ct">ИТ-аудит</div><div class="s2-cd">Обследование, анализ, рекомендации</div><div class="s2-tag">Аудит</div></div>
+          <div class="s2-card"><div class="s2-cn">02</div><div class="s2-ct">Проектирование ЦОД</div><div class="s2-cd">Инженерные системы под ключ</div><div class="s2-tag">Tier I–IV</div></div>
+          <div class="s2-card"><div class="s2-cn">03</div><div class="s2-ct">HPC / GPU</div><div class="s2-cd">NVIDIA Tesla, кластеры, ПНР</div><div class="s2-tag">NVIDIA</div></div>
+          <div class="s2-card"><div class="s2-cn">04</div><div class="s2-ct">ИБ</div><div class="s2-cd">Защита данных, VPN</div><div class="s2-tag">Безопасность</div></div>
+          <div class="s2-card"><div class="s2-cn">05</div><div class="s2-ct">ИТ-консалтинг</div><div class="s2-cd">Оптимизация систем</div><div class="s2-tag">Консалтинг</div></div>
+          <div class="s2-card"><div class="s2-cn">06</div><div class="s2-ct">Сервис</div><div class="s2-cd">SLA, NBD, 24/7/365</div><div class="s2-tag">SLA 24/7</div></div>
+        </div>
+      </div>
+      <div class="sl-overlay"><span class="sl-cap">Услуги</span></div>
+    </div>
+    <!-- S3 Tier -->
+    <div class="sl s3">
+      <div class="sg"></div>
+      <div class="s3-inner">
+        <div class="s2-head"><div class="s2-hl">Классификация Uptime Institute</div><div class="s2-hv">Уровни надёжности ЦОД</div></div>
+        <div class="s3-cards">
+          <div class="tc"><div class="tc-dot"></div><div class="tc-num">I</div><div class="tc-name">Базовая мощность</div><div class="tc-div"></div><div class="tc-desc">Отключение при техобслуживании. Сбои влияют на площадку.</div></div>
+          <div class="tc"><div class="tc-dot"></div><div class="tc-num">II</div><div class="tc-name">Компоненты резерва</div><div class="tc-div"></div><div class="tc-desc">Требуется отключение. Сбои ёмкости возможны.</div></div>
+          <div class="tc"><div class="tc-dot"></div><div class="tc-num">III</div><div class="tc-name">Параллельное обслуживание</div><div class="tc-div"></div><div class="tc-desc">Компоненты обслуживаются без остановки.</div></div>
+          <div class="tc feat"><div class="tc-dot"></div><div class="tc-num">IV</div><div class="tc-name">Отказоустойчивость</div><div class="tc-div"></div><div class="tc-desc">Отказ оборудования не влияет на работу.</div><div class="tc-badge">Рекомендуем</div></div>
+        </div>
+      </div>
+      <div class="sl-overlay"><span class="sl-cap">Уровни надёжности Tier I–IV</span></div>
+    </div>
+    <!-- S4 Partners -->
+    <div class="sl s4">
+      <div class="sg"></div>
+      <div class="s4-inner">
+        <div class="s4-head"><div class="s4-hl">Экосистема поставщиков</div><div class="s4-hv">Серверы · СХД · Телеком</div></div>
+        <div>
+          <div class="s4-tier-lbl">Ключевые партнёры</div>
+          <div class="s4-row1">
+            <div class="p1">NVIDIA</div><div class="p1">Intel</div><div class="p1">AMD</div><div class="p1">Supermicro</div><div class="p1">Dell</div><div class="p1">IBM</div><div class="p1">Cisco</div><div class="p1">HPE</div>
+          </div>
+        </div>
+        <div>
+          <div class="s4-tier-lbl">Расширенный пул</div>
+          <div class="s4-row2">
+            <div class="p2">Samsung</div><div class="p2">Gigabyte</div><div class="p2">Mellanox</div><div class="p2">Huawei</div><div class="p2">Lenovo</div><div class="p2">NetApp</div><div class="p2">Fujitsu</div><div class="p2">Hitachi</div><div class="p2">Juniper</div><div class="p2">Broadcom</div><div class="p2">Seagate</div><div class="p2">ASUS</div>
+          </div>
+        </div>
+      </div>
+      <div class="sl-overlay"><span class="sl-cap">Партнёры</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="results">
+  <div class="results-inner">
+    <div class="res-sec-lbl">Результаты</div>
+    <div class="res-grid">
+      <div class="rc"><div class="rn">100<span>+</span></div><div class="rl">проектов в портфолио<br>структурировано</div></div>
+      <div class="rc"><div class="rn"><span>28</span></div><div class="rl">партнёров организованы<br>в читаемую иерархию</div></div>
+      <div class="rc"><div class="rn"><span>0</span>→1</div><div class="rl">визуальный стандарт<br>с нуля</div></div>
+      <div class="rc"><div class="rn">200<span>М₽</span></div><div class="rl">масштаб проекта<br>на старте</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="next-case">
+  <span class="next-lbl">Следующий кейс</span>
+  <a href="villain.html" class="next-link">villain<span>.mod</span> →</a>
+</div>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nextta Group — Кейс · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#f5f0e8;--cream2:#ede7da;--cream3:#e2d9c8;
+  --ink:#1a1612;--teal:#007a74;--teal-dim:rgba(0,122,116,.1);--teal-line:rgba(0,122,116,.28);
+  --muted:rgba(26,22,18,.42);--line:rgba(26,22,18,.1);--line-s:rgba(26,22,18,.18);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Barlow',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(245,240,232,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line-s)}
+.back-btn{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.back-btn:hover{color:var(--ink)}
+.back-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.topbar-center{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.topbar-next{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.topbar-next:hover{color:var(--teal)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 60px 80px;position:relative;overflow:hidden;background:var(--cream)}
+.hero-bg{position:absolute;inset:0}
+.bp{position:absolute;inset:0;background-image:linear-gradient(rgba(26,22,18,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(26,22,18,.04) 1px,transparent 1px);background-size:5% 8.33%;pointer-events:none}
+.bp-m{position:absolute;inset:0;background-image:linear-gradient(rgba(26,22,18,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(26,22,18,.08) 1px,transparent 1px);background-size:25% 25%;pointer-events:none}
+.hero-num{position:absolute;right:-2%;top:50%;transform:translateY(-55%);font-family:'Playfair Display',serif;font-size:clamp(180px,28vw,380px);color:rgba(26,22,18,.025);line-height:1;pointer-events:none;font-style:italic;user-select:none}
+.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:24px;display:flex;align-items:center;gap:14px}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--teal)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(52px,8vw,108px);font-weight:700;line-height:.9;letter-spacing:-.03em;margin-bottom:48px}
+.hero-title em{font-style:italic;color:var(--teal)}
+.info-bar{display:flex;gap:0;border:1px solid var(--line-s)}
+.info-cell{flex:1;padding:20px 28px;border-right:1px solid var(--line-s)}
+.info-cell:last-child{border-right:none}
+.info-label{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.info-val{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+
+/* SECTIONS */
+.section{padding:100px 60px;max-width:1400px;margin:0 auto}
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:48px;display:flex;align-items:center;gap:16px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line-s)}
+.h-sec{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,48px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:24px}
+.h-sec em{font-style:italic;color:var(--teal)}
+.body{font-size:16px;color:var(--muted);line-height:1.85;font-weight:300}
+.body strong{color:var(--ink);font-weight:500}
+
+/* PROBLEMS */
+.problems-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line-s);border:1px solid var(--line-s);margin-top:48px}
+.problem-card{background:var(--cream);padding:40px;position:relative;overflow:hidden}
+.problem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:rgba(26,22,18,.15)}
+.prob-num{font-family:'Playfair Display',serif;font-size:48px;font-style:italic;color:rgba(26,22,18,.06);line-height:1;margin-bottom:12px}
+.prob-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin-bottom:10px}
+.prob-text{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* SOLUTION ITEMS */
+.solution-list{display:flex;flex-direction:column;gap:2px;margin-top:48px}
+.sol-item{background:var(--cream);border:1px solid var(--line-s);border-left:3px solid var(--teal);padding:32px 40px;display:flex;gap:40px;align-items:flex-start}
+.sol-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.06em;flex-shrink:0;padding-top:2px}
+.sol-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin-bottom:8px}
+.sol-text{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* SLIDES PREVIEW */
+.slides-section{background:var(--cream2);padding:100px 60px}
+.slides-section .sec-label{max-width:1400px;margin:0 auto 48px}
+.slides-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;max-width:1400px;margin:0 auto}
+.slide-item{background:var(--ink);aspect-ratio:16/9;position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.slide-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.slide-item:hover img{transform:scale(1.03)}
+.slide-overlay{position:absolute;inset:0;background:rgba(26,22,18,0);transition:background .3s;display:flex;align-items:flex-end;padding:20px}
+.slide-item:hover .slide-overlay{background:rgba(26,22,18,.5)}
+.slide-caption{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,232,0);transition:color .3s}
+.slide-item:hover .slide-caption{color:rgba(245,240,232,.7)}
+/* Slide mockups (no real images - styled placeholders that look like real slides) */
+.mock-slide{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:6%;position:relative}
+.mock-title{font-family:'Playfair Display',serif;font-size:clamp(16px,3vw,36px);font-weight:700;color:#f5f0e8;line-height:.95;margin-bottom:8px}
+.mock-sub{font-size:clamp(7px,1vw,11px);color:rgba(245,240,232,0.4);font-family:'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.mock-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,122,116,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,122,116,.04) 1px,transparent 1px);background-size:8% 12%}
+.mock-glow{position:absolute;width:60%;height:70%;background:radial-gradient(ellipse,rgba(0,122,116,.12) 0%,transparent 65%);pointer-events:none}
+/* Slide 1: title */
+.s1{background:#0d1a18}
+.s1 .mock-glow{bottom:-20%;left:-5%}
+/* Slide 2: services */
+.s2{background:#111820}
+.s2-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;padding:5% 6%;height:100%;align-content:start}
+.s2-card{background:rgba(255,255,255,.03);border-top:1px solid rgba(0,122,116,.5);padding:6% 5%;display:flex;flex-direction:column;gap:4%}
+.s2-num{font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,36px);font-style:italic;color:rgba(0,122,116,.2);line-height:1}
+.s2-name{font-family:'Barlow Condensed',sans-serif;font-size:clamp(7px,1vw,12px);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#f0f0e8}
+.s2-desc{font-size:clamp(5px,.7vw,8px);color:rgba(240,240,232,.35);line-height:1.7}
+/* Slide 3: process */
+.s3{background:#0a0f0e}
+.s3-row{display:flex;height:75%;border:1px solid rgba(255,255,255,.06)}
+.s3-step{flex:1;border-right:1px solid rgba(255,255,255,.06);padding:5% 4%;display:flex;flex-direction:column}
+.s3-step:last-child{border-right:none}
+.s3-step.hi{background:rgba(0,122,116,1)}
+.s3-n{font-family:'Barlow Condensed',sans-serif;font-size:clamp(7px,.9vw,11px);font-weight:700;color:rgba(0,122,116,.8);letter-spacing:.06em;margin-bottom:5%}
+.s3-step.hi .s3-n{color:rgba(255,255,255,.55)}
+.s3-name{font-family:'Barlow Condensed',sans-serif;font-size:clamp(7px,.9vw,12px);font-weight:700;color:#f0f0e8;text-transform:uppercase;letter-spacing:.03em}
+/* Slide 4: contacts */
+.s4{background:#0d1a18;display:flex!important}
+.s4-left{flex:1.2;background:rgba(0,122,116,.9);padding:6%;display:flex;flex-direction:column;justify-content:flex-end}
+.s4-right{flex:.8;padding:6%;display:flex;flex-direction:column;justify-content:flex-end;border-left:2px solid rgba(255,255,255,.1)}
+.s4-h{font-family:'Playfair Display',serif;font-size:clamp(20px,3.5vw,44px);font-weight:700;color:#fff;line-height:.95;margin-bottom:6%}
+.s4-stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:4% 5%;margin-bottom:2%}
+.s4-slbl{font-family:'Barlow Condensed',sans-serif;font-size:clamp(5px,.6vw,7px);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.s4-sval{font-family:'Barlow Condensed',sans-serif;font-size:clamp(8px,1.2vw,14px);font-weight:700;color:#fff}
+
+/* RESULTS */
+.results-section{background:var(--ink);padding:80px 60px}
+.results-inner{max-width:1400px;margin:0 auto}
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);margin-top:48px}
+.res-cell{background:var(--ink);padding:48px 40px}
+.res-num{font-family:'Playfair Display',serif;font-size:clamp(44px,6vw,80px);font-weight:700;color:#f5f0e8;line-height:1;margin-bottom:8px}
+.res-num em{font-style:italic;color:var(--teal)}
+.res-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,240,232,.35);line-height:1.7}
+.res-sec-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,122,116,.7);display:flex;align-items:center;gap:16px}
+.res-sec-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06)}
+
+/* NEXT CASE */
+.next-case{padding:80px 60px;border-top:1px solid var(--line-s);display:flex;justify-content:space-between;align-items:center}
+.next-label{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.next-link{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,48px);font-weight:700;color:var(--ink);display:flex;align-items:center;gap:20px;transition:gap .3s}
+.next-link:hover{gap:32px}
+.next-link em{font-style:italic;color:var(--teal)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="index.html" class="back-btn">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Назад
+  </a>
+  <span class="topbar-center">001 — Nextta Group</span>
+  <a href="avk.html" class="topbar-next">Следующий кейс →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bp"></div><div class="bp-m"></div>
+  <div class="hero-num">001</div>
+  <div class="hero-eyebrow reveal">001 / Кейс — Брендинг & Визуальная система</div>
+  <h1 class="hero-title reveal">
+    Nextta<br><em>Group</em>
+  </h1>
+  <div class="info-bar reveal">
+    <div class="info-cell"><div class="info-label">Клиент</div><div class="info-val">Nextta Group</div></div>
+    <div class="info-cell"><div class="info-label">Роль</div><div class="info-val">Product & Brand Designer</div></div>
+    <div class="info-cell"><div class="info-label">Масштаб</div><div class="info-val">50+ материалов</div></div>
+    <div class="info-cell"><div class="info-label">Инструменты</div><div class="info-val">Figma · PowerPoint · Illustrator</div></div>
+  </div>
+</section>
+
+<!-- ИНСАЙТ -->
+<div class="section" style="padding-bottom:0">
+  <div class="sec-label reveal">Ключевой инсайт</div>
+  <div style="max-width:760px" class="reveal">
+    <div class="h-sec">Хаос файлов превратился<br>в <em>единый стандарт</em></div>
+    <p class="body">50+ профильных материалов, которыми команда пользуется без вопросов. Время подготовки презентаций сократилось в 4 раза — без потери качества на каждом новом объекте.</p>
+  </div>
+</div>
+
+<!-- ПРОБЛЕМЫ -->
+<div class="section">
+  <div class="sec-label reveal">Что было не так</div>
+  <div class="problems-grid reveal">
+    <div class="problem-card">
+      <div class="prob-num">01</div>
+      <div class="prob-title">Нет визуального стандарта</div>
+      <div class="prob-text">Каждый менеджер собирал презентацию по-своему. Логика, шрифты, цвета — всё разное. Клиент видел хаос вместо системы.</div>
+    </div>
+    <div class="problem-card">
+      <div class="prob-num">02</div>
+      <div class="prob-title">Аудитория не разделена</div>
+      <div class="prob-text">Промышленные объекты и коммерческая недвижимость — разные задачи, разный язык. В одном документе смешивалось всё.</div>
+    </div>
+    <div class="problem-card">
+      <div class="prob-num">03</div>
+      <div class="prob-title">Объекты не показаны</div>
+      <div class="prob-text">Портфолио проектов не работало: нет структуры, нет иерархии, нет фотографий в правильном контексте.</div>
+    </div>
+    <div class="problem-card">
+      <div class="prob-num">04</div>
+      <div class="prob-title">Долго готовить материалы</div>
+      <div class="prob-text">Подготовка одной презентации занимала несколько часов. Шаблонов не было — каждый раз с нуля.</div>
+    </div>
+  </div>
+</div>
+
+<!-- РЕШЕНИЯ -->
+<div class="section" style="padding-top:0">
+  <div class="sec-label reveal">Что было сделано</div>
+  <div class="solution-list reveal">
+    <div class="sol-item">
+      <div class="sol-num">01</div>
+      <div>
+        <div class="sol-title">Визуальная система</div>
+        <div class="sol-text">Разработал цветовую палитру, типографику и систему сеток. Единый стандарт на все форматы материалов.</div>
+      </div>
+    </div>
+    <div class="sol-item">
+      <div class="sol-num">02</div>
+      <div>
+        <div class="sol-title">Разделение аудиторий</div>
+        <div class="sol-text">Два самостоятельных набора материалов: промышленность и инфраструктура, коммерческая недвижимость. Разная подача, разный тон, один стиль.</div>
+      </div>
+    </div>
+    <div class="sol-item">
+      <div class="sol-num">03</div>
+      <div>
+        <div class="sol-title">50+ шаблонов</div>
+        <div class="sol-text">Готовые шаблоны презентаций, коммерческих предложений, брендированных документов. Команда работает без вопросов.</div>
+      </div>
+    </div>
+    <div class="sol-item">
+      <div class="sol-num">04</div>
+      <div>
+        <div class="sol-title">Обоснование отзывов</div>
+        <div class="sol-text">Заменил сканированные письма на структурированные карточки. Доверие выросло, читаемость — тоже.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛАЙДЫ -->
+<div class="slides-section">
+  <div class="sec-label reveal">Результат — ключевые слайды</div>
+  <div class="slides-grid reveal">
+    <!-- Slide 1: Title -->
+    <div class="slide-item s1">
+      <div class="mock-grid"></div>
+      <div class="mock-glow"></div>
+      <div class="mock-slide">
+        <div style="font-family:'Barlow Condensed';font-size:clamp(7px,0.9vw,10px);letter-spacing:.2em;text-transform:uppercase;color:rgba(0,200,180,.7);margin-bottom:4%;display:flex;align-items:center;gap:10px"><span style="width:16px;height:1px;background:rgba(0,200,180,.7);display:inline-block"></span>Инжиниринговая компания</div>
+        <div class="mock-title">Nextta<br><span style="font-style:italic;color:#4db8b2">Group</span></div>
+        <div style="height:1px;background:rgba(255,255,255,.07);margin:5% 0"></div>
+        <div style="display:flex;gap:2%">
+          <div style="flex:1;background:rgba(0,180,170,.15);border:1px solid rgba(0,180,170,.3);padding:4% 4%"><div style="font-family:'Barlow Condensed';font-size:clamp(14px,2.5vw,32px);font-weight:700;color:#4db8b2;line-height:1">15<span style="font-style:italic">+</span></div><div style="font-family:'Barlow Condensed';font-size:clamp(5px,.7vw,8px);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:4px">Лет</div></div>
+          <div style="flex:1;background:rgba(0,180,170,.15);border:1px solid rgba(0,180,170,.3);padding:4% 4%"><div style="font-family:'Barlow Condensed';font-size:clamp(14px,2.5vw,32px);font-weight:700;color:#4db8b2;line-height:1">200<span style="font-style:italic">+</span></div><div style="font-family:'Barlow Condensed';font-size:clamp(5px,.7vw,8px);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:4px">Объектов</div></div>
+          <div style="flex:1;background:rgba(0,180,170,.15);border:1px solid rgba(0,180,170,.3);padding:4% 4%"><div style="font-family:'Barlow Condensed';font-size:clamp(14px,2.5vw,32px);font-weight:700;color:#4db8b2;line-height:1">50<span style="font-style:italic">+</span></div><div style="font-family:'Barlow Condensed';font-size:clamp(5px,.7vw,8px);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:4px">Материалов</div></div>
+        </div>
+      </div>
+      <div class="slide-overlay"><span class="slide-caption">Титульный слайд</span></div>
+    </div>
+    <!-- Slide 2: Services -->
+    <div class="slide-item s2">
+      <div class="mock-grid"></div>
+      <div class="s2-inner">
+        <div style="grid-column:span 3;padding:4% 0 3%;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:2%"><div style="font-family:'Barlow Condensed';font-size:clamp(5px,.65vw,8px);letter-spacing:.18em;text-transform:uppercase;color:rgba(0,200,180,.6);margin-bottom:4px">Что мы делаем</div><div style="font-family:'Playfair Display',serif;font-size:clamp(14px,2vw,26px);font-weight:700;color:#f0f0e8;line-height:1">Компетенции</div></div>
+        <div class="s2-card"><div class="s2-num">01</div><div class="s2-name">Электроснабжение</div><div class="s2-desc">ВРУ, РП, ДГУ, ИБП, АКБ</div></div>
+        <div class="s2-card"><div class="s2-num">02</div><div class="s2-name">Слаботочные</div><div class="s2-desc">СКС, СКУД, СОУЭ</div></div>
+        <div class="s2-card"><div class="s2-num">03</div><div class="s2-name">Вентиляция</div><div class="s2-desc">ПВВ, кондиционирование</div></div>
+        <div class="s2-card"><div class="s2-num">04</div><div class="s2-name">Автоматизация</div><div class="s2-desc">BMS, диспетчеризация</div></div>
+        <div class="s2-card"><div class="s2-num">05</div><div class="s2-name">Пожаротушение</div><div class="s2-desc">Спринклеры, газ, дымоудаление</div></div>
+        <div class="s2-card"><div class="s2-num">06</div><div class="s2-name">ТО</div><div class="s2-desc">Круглосуточный сервис</div></div>
+      </div>
+      <div class="slide-overlay"><span class="slide-caption">Компетенции</span></div>
+    </div>
+    <!-- Slide 3: Process -->
+    <div class="slide-item s3">
+      <div class="mock-grid" style="background-image:linear-gradient(rgba(0,122,116,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,122,116,.03) 1px,transparent 1px)"></div>
+      <div style="width:100%;height:100%;padding:5% 5%;display:flex;flex-direction:column;justify-content:flex-end">
+        <div style="font-family:'Barlow Condensed';font-size:clamp(5px,.65vw,8px);letter-spacing:.18em;text-transform:uppercase;color:rgba(0,200,180,.6);margin-bottom:3%">Полный цикл работ</div>
+        <div class="s3-row">
+          <div class="s3-step"><div class="s3-n">01</div><div class="s3-name">Аналитика</div></div>
+          <div class="s3-step"><div class="s3-n">02</div><div class="s3-name">Проектирование</div></div>
+          <div class="s3-step hi"><div class="s3-n" style="color:rgba(255,255,255,.55)">03</div><div class="s3-name">Поставка</div></div>
+          <div class="s3-step"><div class="s3-n">04</div><div class="s3-name">Монтаж</div></div>
+          <div class="s3-step"><div class="s3-n">05</div><div class="s3-name">ПНР</div></div>
+          <div class="s3-step"><div class="s3-n">06</div><div class="s3-name">ТО</div></div>
+        </div>
+      </div>
+      <div class="slide-overlay"><span class="slide-caption">Цикл работ</span></div>
+    </div>
+    <!-- Slide 4: Contacts -->
+    <div class="slide-item s4">
+      <div class="mock-grid"></div>
+      <div class="s4-left">
+        <div style="font-family:'Barlow Condensed';font-size:clamp(5px,.65vw,8px);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4%">Начать сотрудничество</div>
+        <div class="s4-h">Обсудим<br>ваш объект</div>
+        <div class="s4-stat"><div class="s4-slbl">Телефон</div><div class="s4-sval">+7 (XXX) XXX-XX-XX</div></div>
+        <div class="s4-stat"><div class="s4-slbl">Email</div><div class="s4-sval">info@nextta.ru</div></div>
+      </div>
+      <div class="s4-right">
+        <div style="font-family:'Barlow Condensed';font-size:clamp(9px,1.8vw,22px);font-weight:700;color:rgba(245,240,232,.15);letter-spacing:.03em">nextta.ru</div>
+      </div>
+      <div class="slide-overlay"><span class="slide-caption">Финальный слайд</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- РЕЗУЛЬТАТЫ -->
+<div class="results-section">
+  <div class="results-inner">
+    <div class="res-sec-label">Результаты</div>
+    <div class="results-grid">
+      <div class="res-cell"><div class="res-num">50<em>+</em></div><div class="res-label">профильных материалов<br>создано с нуля</div></div>
+      <div class="res-cell"><div class="res-num">×<em>4</em></div><div class="res-label">быстрее команда<br>готовит презентации</div></div>
+      <div class="res-cell"><div class="res-num"><em>2</em></div><div class="res-label">независимых аудитории<br>с отдельным языком</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- СЛЕДУЮЩИЙ КЕЙС -->
+<div class="next-case">
+  <span class="next-label">Следующий кейс</span>
+  <a href="avk.html" class="next-link">
+    <em>AVK</em> Bureau →
+  </a>
+</div>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

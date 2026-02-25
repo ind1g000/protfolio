@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>villain.mod — Кейс · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#080808;--white:#f5f2ee;--red:#cc1e1e;--red-dim:rgba(204,30,30,.12);--red-line:rgba(204,30,30,.3);
+  --muted:rgba(245,242,238,.35);--line:rgba(245,242,238,.08);--line2:rgba(245,242,238,.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Space Mono',monospace;font-weight:400;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;z-index:1000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.28}
+a{color:inherit;text-decoration:none}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(8,8,8,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line2)}
+.back-btn{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.back-btn:hover{color:var(--white)}
+.back-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.topbar-center{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.topbar-next{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.topbar-next:hover{color:var(--red)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 80px 80px;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(204,30,30,.06) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 15% 80%,rgba(204,30,30,.04) 0%,transparent 50%)}
+.hnum{position:absolute;right:-3%;top:50%;transform:translateY(-60%);font-family:'IM Fell English',serif;font-size:clamp(160px,26vw,360px);font-style:italic;color:rgba(245,242,238,.025);line-height:1;pointer-events:none;user-select:none}
+.eye{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:24px;display:flex;align-items:center;gap:14px;opacity:0;animation:fu .8s .3s forwards}
+.eye::before{content:'';width:24px;height:1px;background:var(--red)}
+.hero-title{font-family:'IM Fell English',serif;font-size:clamp(56px,9.5vw,128px);font-weight:400;line-height:.9;letter-spacing:-.02em;margin-bottom:48px;opacity:0;animation:fu .9s .45s forwards}
+.hero-title em{font-style:italic;color:var(--red)}
+.info-bar{display:flex;border:1px solid var(--line2);opacity:0;animation:fu .8s .6s forwards}
+.ic{flex:1;padding:18px 24px;border-right:1px solid var(--line2)}
+.ic:last-child{border-right:none}
+.il{font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.iv{font-size:12px;font-weight:700;color:var(--white);letter-spacing:.04em}
+
+/* SECTIONS */
+.section{padding:100px 80px;max-width:1400px;margin:0 auto}
+.slbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:48px;display:flex;align-items:center;gap:16px}
+.slbl::after{content:'';flex:1;height:1px;background:var(--line2)}
+.h-sec{font-family:'IM Fell English',serif;font-size:clamp(28px,3.8vw,52px);font-weight:400;line-height:1.15;letter-spacing:-.01em;margin-bottom:24px}
+.h-sec em{font-style:italic;color:var(--red)}
+.btxt{font-size:14px;color:var(--muted);line-height:2;letter-spacing:.02em}
+
+/* MANIFESTO VALUES */
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.val{background:var(--black);padding:44px 40px;transition:background .3s}
+.val:hover{background:rgba(245,242,238,.02)}
+.val-n{font-family:'IM Fell English',serif;font-size:56px;font-style:italic;color:rgba(245,242,238,.04);line-height:1;margin-bottom:16px}
+.val-t{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.06em;color:var(--white);margin-bottom:10px}
+.val-d{font-size:11px;color:var(--muted);line-height:2;letter-spacing:.02em}
+
+/* IDENTITY */
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.logo-display{background:var(--black);border:1px solid var(--line);padding:60px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:2px}
+.logo-display::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(204,30,30,.04) 0%,transparent 70%)}
+.logo-vm{font-family:'IM Fell English',serif;font-size:clamp(70px,12vw,160px);color:var(--white);line-height:1;position:relative;z-index:1;user-select:none}
+.logo-cap{padding:14px 20px;background:rgba(245,242,238,.03);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+.pal-row{display:flex;gap:2px;margin-top:2px}
+.sw{flex:1;height:64px;display:flex;align-items:flex-end;padding:7px 10px;font-size:8px;font-family:'Space Mono';letter-spacing:.08em;text-transform:uppercase}
+.sw1{background:#080808;color:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.07)}
+.sw2{background:#3d0808;color:rgba(255,255,255,.35)}
+.sw3{background:#cc1e1e;color:rgba(255,255,255,.65)}
+.sw4{background:#f5f2ee;color:rgba(8,8,8,.4)}
+.type-list{margin-top:20px}
+.ts{padding:14px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:20px}
+.ts-lbl{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);width:110px;flex-shrink:0}
+.tf1{font-family:'IM Fell English',serif;font-size:28px}
+.tf2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em}
+.tf3{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em}
+
+/* DROPS */
+.drops{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.drop{background:var(--black);padding:36px;display:flex;flex-direction:column}
+.drop-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.08em;color:var(--white);margin-bottom:8px}
+.drop-desc{font-size:11px;color:var(--muted);line-height:1.9;flex:1;letter-spacing:.02em;margin-bottom:16px}
+.drop-tag{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:1px solid var(--red-line);padding:5px 10px;align-self:flex-start}
+
+/* PHOTOS */
+.photos-wrap{padding:0 80px 100px}
+.photos-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:3px}
+.ph-item{overflow:hidden;position:relative;background:#111}
+.ph-item.tall{grid-row:span 2}
+.ph-item img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) brightness(.92);transition:transform .5s,filter .4s}
+.ph-item:hover img{transform:scale(1.03);filter:contrast(1.1) brightness(.85)}
+.ph-ov{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px 14px;background:linear-gradient(transparent,rgba(8,8,8,0));transition:background .3s}
+.ph-item:hover .ph-ov{background:linear-gradient(transparent,rgba(8,8,8,.7))}
+.ph-cap{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,242,238,0);transition:color .3s}
+.ph-item:hover .ph-cap{color:rgba(245,242,238,.55)}
+
+/* RESULTS */
+.results{padding:80px;background:var(--black);border-top:1px solid var(--line)}
+.res-inner{max-width:1400px;margin:0 auto}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.rc{background:var(--black);padding:40px}
+.rn{font-family:'IM Fell English',serif;font-size:clamp(40px,5.5vw,72px);font-weight:400;color:var(--white);line-height:1;margin-bottom:6px}
+.rn em{font-style:italic;color:var(--red)}
+.rl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.res-slbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(204,30,30,.6);display:flex;align-items:center;gap:14px}
+.res-slbl::after{content:'';flex:1;height:1px;background:var(--line)}
+
+/* CLOSING */
+.closing{padding:80px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:32px;max-width:100%}
+.closing-q{font-family:'IM Fell English',serif;font-size:clamp(22px,3vw,44px);font-style:italic;max-width:600px;line-height:1.3;color:rgba(245,242,238,.65)}
+.next-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.next-link{font-family:'IM Fell English',serif;font-size:clamp(22px,2.8vw,40px);display:flex;align-items:center;gap:16px;color:var(--white);transition:gap .3s}
+.next-link:hover{gap:26px}
+.next-link em{font-style:italic;color:var(--red)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="back-btn">
+    <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Назад
+  </a>
+  <span class="topbar-center">003 — villain.mod</span>
+  <a href="index.html" class="topbar-next">← К портфолио</a>
+</div>
+
+<section class="hero">
+  <div class="hbg"></div>
+  <div class="hnum">003</div>
+  <div class="eye">003 / Кейс — Брендинг & Айдентика · Dark Streetwear</div>
+  <h1 class="hero-title">
+    villain<br><em>.mod</em>
+  </h1>
+  <div class="info-bar">
+    <div class="ic"><div class="il">Клиент</div><div class="iv">villain.mod</div></div>
+    <div class="ic"><div class="il">Роль</div><div class="iv">Brand Designer</div></div>
+    <div class="ic"><div class="il">Формат</div><div class="iv">Запуск с нуля</div></div>
+    <div class="ic"><div class="il">Инструменты</div><div class="iv">Figma · Illustrator</div></div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<div class="section">
+  <div class="slbl reveal">Манифест</div>
+  <div style="max-width:720px" class="reveal">
+    <div class="h-sec">Одежда как<br><em>высказывание</em></div>
+    <p class="btxt">Бренд, который существует на границе между модой и субкультурой — где агрессия становится эстетикой. Носить villain.mod — значит занимать позицию.</p>
+  </div>
+  <div class="vals reveal">
+    <div class="val">
+      <div class="val-n">01</div>
+      <div class="val-t">Tension</div>
+      <div class="val-d">Противоречие как принцип: изящный сериф-логотип — и жёсткая skull-графика. Глиттер — и мрак. Роскошь — и улица.</div>
+    </div>
+    <div class="val">
+      <div class="val-n">02</div>
+      <div class="val-t">Scarcity</div>
+      <div class="val-d">Limited quantity. Drops, а не коллекции. Каждый выпуск — событие, а не пополнение ассортимента.</div>
+    </div>
+    <div class="val">
+      <div class="val-n">03</div>
+      <div class="val-t">Community</div>
+      <div class="val-d">Визуальный манифест поколения. Принадлежать к тем, кто понимает разницу между одеждой и высказыванием.</div>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTITY -->
+<div class="section" style="padding-top:0">
+  <div class="slbl reveal">Визуальная идентичность</div>
+  <div class="id-grid reveal">
+    <div>
+      <div class="h-sec" style="font-size:clamp(24px,3vw,40px)">VM — монограмма,<br>которая работает<br>как <em>марка люкса</em></div>
+      <p class="btxt" style="margin-bottom:24px">Логотип построен на пересечении V и M через общую диагональ. Сериф-начертание даёт ощущение наследия — редкость для streetwear. Масштабируется от вышивки до гигантского принта.</p>
+      <p class="btxt">Цветовая система на контрасте: абсолютный чёрный как основа, кровавый красный как акцент, кремовый белый как поверхность. Никакого серого — только крайности.</p>
+    </div>
+    <div>
+      <div class="logo-display">
+        <div class="logo-vm">VM</div>
+      </div>
+      <div class="logo-cap"><span>villain.mod · монограмма</span><span style="color:var(--red)">villainmod.store</span></div>
+      <div class="pal-row">
+        <div class="sw sw1">#080808</div>
+        <div class="sw sw2">#3d0808</div>
+        <div class="sw sw3">#cc1e1e</div>
+        <div class="sw sw4">#f5f2ee</div>
+      </div>
+      <div class="type-list">
+        <div class="ts"><span class="ts-lbl">Display</span><span class="tf1">IM Fell English</span></div>
+        <div class="ts"><span class="ts-lbl">Заголовки</span><span class="tf2">BEBAS NEUE</span></div>
+        <div class="ts"><span class="ts-lbl">Тело</span><span class="tf3">Space Mono</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTOS -->
+<div class="photos-wrap">
+  <div class="slbl reveal" style="max-width:1240px;margin:0 auto 48px">Продукт в жизни</div>
+  <div class="photos-grid reveal">
+    <div class="ph-item tall">
+      <img src="/mnt/user-data/uploads/photo_4_2026-02-24_14-33-35.jpg" alt="Skeleton Glitter Hoodie">
+      <div class="ph-ov"><span class="ph-cap">Hoodie — Skeleton Glitter</span></div>
+    </div>
+    <div class="ph-item">
+      <img src="/mnt/user-data/uploads/photo_2_2026-02-24_14-33-35.jpg" alt="Store drop VLAN">
+      <div class="ph-ov"><span class="ph-cap">Drop — VLAN Collection</span></div>
+    </div>
+    <div class="ph-item">
+      <img src="/mnt/user-data/uploads/photo_1_2026-02-24_14-33-35.jpg" alt="Cargo pants">
+      <div class="ph-ov"><span class="ph-cap">Cargo Pants — For Attention</span></div>
+    </div>
+    <div class="ph-item">
+      <img src="/mnt/user-data/uploads/photo_3_2026-02-24_14-33-35.jpg" alt="Packaged items">
+      <div class="ph-ov"><span class="ph-cap">Балаклавы — Pre-drop</span></div>
+    </div>
+    <div class="ph-item">
+      <img src="/mnt/user-data/uploads/photo_5_2026-02-24_14-33-35.jpg" alt="Hoodie lineup">
+      <div class="ph-ov"><span class="ph-cap">FAME · VLAN — 4 490 ₽</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- DROPS -->
+<div class="section" style="padding-top:0">
+  <div class="slbl reveal">Drop-архитектура</div>
+  <div class="drops reveal">
+    <div class="drop"><div class="drop-name">Hoodie "FAME"</div><div class="drop-desc">Rhinestone-принт двух черепов с цветными пламенными аурами. Синий и красный колорвей. Ограниченный тираж.</div><div class="drop-tag">Limited Drop</div></div>
+    <div class="drop"><div class="drop-name">Hoodie "VLAN"</div><div class="drop-desc">Старославянский шрифт, красный дракон, микро-текст как текстура. Визуальный манифест бренда.</div><div class="drop-tag">Flagship</div></div>
+    <div class="drop"><div class="drop-name">Cargo Pants</div><div class="drop-desc">Moodboard-подача с поляроидами и скотчем. "For Attention" — не слоган, а инструкция к применению.</div><div class="drop-tag">New Drop</div></div>
+    <div class="drop"><div class="drop-name">Skeleton Hoodie</div><div class="drop-desc">Glitter-рёбра и синие бабочки. Контраст мрака и хрупкости. Выход за пределы мужской аудитории.</div><div class="drop-tag">Unisex</div></div>
+    <div class="drop"><div class="drop-name">Балаклава VM</div><div class="drop-desc">Паттерн с черепами и монограммой VM. Один аксессуар несёт полный визуальный язык бренда.</div><div class="drop-tag">Accessory Drop</div></div>
+    <div class="drop" style="background:rgba(245,242,238,.02)"><div class="drop-name" style="color:var(--muted)">Next Drop</div><div class="drop-desc" style="color:rgba(245,242,238,.15)">Следующий дроп готовится. Анонс — villainmod.store</div><div class="drop-tag" style="border-color:var(--line);color:var(--muted)">Upcoming</div></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results">
+  <div class="res-inner">
+    <div class="res-slbl">Результаты</div>
+    <div class="res-grid">
+      <div class="rc"><div class="rn">1<em>K</em></div><div class="rl">продаж в месяц<br>с момента запуска</div></div>
+      <div class="rc"><div class="rn">VM</div><div class="rl">монограмма работает<br>как люкс-марка</div></div>
+      <div class="rc"><div class="rn"><em>0</em>→</div><div class="rl">айдентика с нуля до<br>узнаваемого бренда</div></div>
+      <div class="rc"><div class="rn">∞</div><div class="rl">drop-система масштабируется<br>без потери характера</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <p class="closing-q">"Одежда как высказывание — когда носить бренд значит занимать позицию."</p>
+  <div>
+    <div class="next-lbl">К портфолио</div>
+    <a href="index.html" class="next-link">← <em>Главная</em></a>
+  </div>
+</div>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
